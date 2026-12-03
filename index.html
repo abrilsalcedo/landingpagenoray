@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noray — amarrar la memoria</title>
+<meta name="description" content="Noray · Paseo de la Sirga. Caso de proyecto de tesis: el borde del Riachuelo en La Boca, La Cubierta y los tres talleres de oficio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --casco-900:#162e48; --casco-800:#2b3b48;
+  --agua-600:#4e6e83; --agua-400:#789bb1; --agua-200:#b9c9d6; --agua-100:#cad8e3;
+  --niebla-200:#d9d9d9; --niebla-50:#e5e8e1;
+  --hierro-500:#8e8e8e; --hierro-800:#534f50;
+  --boya-500:#f87a48;
+
+  --mono:"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --Out:cubic-bezier(.23,1,.32,1);
+  --InOut:cubic-bezier(.77,0,.175,1);
+  --regla:6.5px;
+  --max:1240px;
+  --pad:clamp(20px,4vw,64px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  background:var(--niebla-50); color:var(--casco-900);
+  font-family:var(--mono); font-weight:400; overflow-x:hidden;
+  font-size:15px; line-height:1.6;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ── voz tipográfica ───────────────────────────────── */
+.enunciado{
+  font-size:clamp(26px,4.4vw,56px); line-height:1.16; font-weight:400;
+  letter-spacing:-.025em; max-width:17ch;
+}
+.enunciado b{font-weight:500}
+.enunciado .ac{color:var(--boya-500);font-weight:400}
+.titulo{font-size:clamp(22px,2.8vw,34px);line-height:1.12;font-weight:500;letter-spacing:-.02em}
+.enunciado,.titulo,.relato h3,.programa b,.acceso h4{transition:color 260ms var(--Out)}
+@media(hover:hover) and (pointer:fine){
+  .enunciado:hover,.titulo:hover,.relato h3:hover,.programa div:hover b,.acceso:hover h4{color:var(--boya-500)}
+}
+.sub{font-size:clamp(15px,1.5vw,18px);line-height:1.5;font-weight:300;color:var(--hierro-800)}
+.cuerpo{font-size:14.5px;line-height:1.62;color:var(--hierro-800);max-width:52ch}
+.meta{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--hierro-500);font-weight:400}
+.cifra{font-size:11px;letter-spacing:.16em;color:var(--boya-500);font-weight:500}
+
+.env{width:100%;max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.bloque{padding:clamp(72px,11vh,140px) 0;position:relative;overflow:hidden}
+.celeste{background:var(--agua-100)}
+.regla{height:var(--regla);background:var(--casco-900);width:100%}
+
+/* ── trazos de fondo: el repertorio dibujado del proyecto ── */
+.trazo{position:absolute;pointer-events:none;z-index:0;opacity:.12;mix-blend-mode:multiply;will-change:transform}
+.capa{position:relative;z-index:1}
+
+/* ── barra ─────────────────────────────────────────── */
+header{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  display:flex;align-items:center;justify-content:flex-end;gap:18px;
+  padding:14px var(--pad);
+  background:color-mix(in srgb,var(--niebla-50) 80%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:background 400ms var(--Out), color 400ms var(--Out);
+}
+header.oscuro{background:color-mix(in srgb,var(--casco-900) 82%,transparent);color:var(--niebla-50)}
+header nav{display:flex;gap:20px}
+header nav a{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.55;transition:opacity 200ms var(--Out)}
+header nav a:hover,header nav a[data-on]{opacity:1}
+header nav a[data-on]{color:var(--boya-500)}
+#hilo{position:fixed;left:0;top:0;height:2px;background:var(--boya-500);z-index:51;width:0}
+@media(max-width:800px){header nav{display:none}}
+
+/* ── portada ───────────────────────────────────────── */
+#portada{min-height:100svh;display:grid;align-content:center;position:relative;overflow:hidden;padding:120px 0 80px}
+#marca{width:min(56vw,620px);margin-bottom:28px}
+#portada .bajada{font-size:clamp(14px,1.6vw,17px);letter-spacing:.3em;text-transform:lowercase;color:var(--hierro-800)}
+#portada .pie-portada{
+  margin-top:clamp(48px,9vh,110px);display:grid;gap:4px;
+  border-top:1px solid color-mix(in srgb,var(--agua-600) 35%,transparent);padding-top:18px;max-width:640px
+}
+#portada .pie-portada span{font-size:12.5px;font-weight:300;color:var(--hierro-800)}
+#portada .pie-portada b{font-weight:500;color:var(--casco-900)}
+.baja{position:absolute;left:var(--pad);bottom:28px;display:flex;align-items:center;gap:10px;color:var(--hierro-500);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.baja i{width:1px;height:30px;background:currentColor;display:block;animation:cae 2.6s var(--Out) infinite}
+@keyframes cae{0%{transform:scaleY(.15);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);opacity:0}}
+
+/* ── dos columnas ──────────────────────────────────── */
+.par{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px)}
+@media(max-width:860px){.par,.tri{grid-template-columns:1fr}}
+
+/* ── ficha de medidas, como en los pliegos ─────────── */
+.ficha{margin-top:22px;background:color-mix(in srgb,var(--niebla-200) 45%,transparent);padding:18px 20px;display:grid;gap:14px}
+.celeste .ficha{background:color-mix(in srgb,#fff 42%,transparent)}
+.ficha div{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.ficha dt{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--hierro-500)}
+.ficha dd{font-size:12.5px;font-weight:300;color:var(--hierro-800);text-align:right}
+
+/* ── fotos: todas el mismo marco ───────────────────── */
+.foto{aspect-ratio:16/10;overflow:hidden;background:var(--niebla-200);position:relative}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--Out)}
+@media(hover:hover){.foto:hover img{transform:scale(1.035)}}
+.epig{font-size:12px;font-weight:300;color:var(--hierro-800);margin-top:10px;display:flex;gap:10px}
+.epig em{font-style:normal;color:var(--boya-500);flex:none}
+.tira{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2vw,28px)}
+.tira.cuatro{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.tira.cuatro{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.tira,.tira.cuatro{grid-template-columns:1fr}}
+
+/* ── el paseo: mapa fijo que se reencuadra ─────────── */
+#paseo{background:var(--casco-900);color:var(--niebla-50);position:relative}
+#paseo .meta{color:var(--agua-400)}
+#escena{position:sticky;top:0;height:100svh;display:grid;
+  grid-template-columns:minmax(0,54fr) minmax(0,46fr);grid-template-rows:minmax(0,1fr);
+  align-items:stretch;gap:clamp(24px,4vw,64px);padding:84px var(--pad) 56px;max-width:var(--max);margin:0 auto}
+#visor{position:relative;overflow:hidden;height:100%;min-height:0}
+#lienzo{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+#lienzo img{width:100%;height:auto;position:absolute;left:0;top:50%;transform:translateY(-50%);
+  filter:invert(1) brightness(1.25) contrast(.9);opacity:.95}
+/* la capa de pines calza exactamente sobre el dibujo:
+   si se midiera contra el marco, los de abajo se correrían */
+#pines{position:absolute;left:0;top:50%;width:100%;aspect-ratio:2600/1225;transform:translateY(-50%)}
+.pin{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;border:1px solid var(--niebla-50);background:transparent;
+  color:var(--niebla-50);font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.04em;
+  transition:background 420ms var(--Out), color 420ms var(--Out), opacity 420ms var(--Out), transform 420ms var(--Out);
+  opacity:.4}
+.pin[data-on]{opacity:1;background:var(--boya-500);border-color:var(--boya-500);color:var(--casco-900)}
+.pin.grande{width:42px;height:42px}
+
+#relatos{position:relative;display:grid;align-content:center;min-height:0;overflow:hidden}
+.relato{grid-area:1/1;opacity:0;pointer-events:none;transition:opacity 420ms var(--Out);
+  display:flex;flex-direction:column;align-items:flex-start}
+.relato[data-on]{opacity:1;pointer-events:auto}
+.relato .cifra{display:block;margin-bottom:8px}
+.relato h3{font-size:clamp(26px,3.2vw,42px);line-height:1.08;font-weight:500;letter-spacing:-.025em;margin:4px 0 12px}
+.relato .frase{font-size:clamp(15px,1.7vw,19px);line-height:1.4;font-weight:300;color:var(--agua-200);max-width:26ch}
+.relato .cuerpo{color:var(--agua-200);opacity:.85;margin-top:12px;font-size:13.5px;max-width:40ch}
+.relato .quien{margin-top:12px;font-size:12.5px;color:var(--boya-500);font-weight:300}
+.relato .ficha{background:color-mix(in srgb,var(--agua-400) 14%,transparent)}
+.relato .ficha dt{color:var(--agua-400)}
+.relato .ficha dd{color:var(--agua-200)}
+.relato .foto{margin-bottom:16px;width:min(100%,430px);flex:none}
+#conteo{position:absolute;left:var(--pad);bottom:26px;display:flex;gap:7px;z-index:3}
+#conteo i{display:block;width:26px;height:2px;background:color-mix(in srgb,var(--agua-400) 38%,transparent);transition:background 300ms var(--Out)}
+#conteo i.on{background:var(--boya-500)}
+
+@media(max-width:860px){
+  #escena{position:static;height:auto;grid-template-columns:1fr;grid-template-rows:auto;padding-top:100px}
+  #visor{aspect-ratio:4/3;height:auto}
+  #lienzo{transform:none !important}
+  #relatos{display:grid;gap:44px;overflow:visible}
+  .relato{grid-area:auto;opacity:1;pointer-events:auto}
+  .relato .foto{width:100%}
+  #conteo{display:none}
+}
+
+/* ── La Cubierta ───────────────────────────────────── */
+#cubierta .enunciado{max-width:20ch}
+.programa{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border-top:var(--regla) solid var(--casco-900)}
+.programa div{padding:18px 18px 0 0}
+.programa b{display:block;font-size:15px;font-weight:500;margin-bottom:6px}
+.programa p{font-size:12.5px;font-weight:300;color:var(--hierro-800)}
+@media(max-width:800px){.programa{grid-template-columns:repeat(2,1fr)}}
+
+/* ── accesos al material ───────────────────────────── */
+.accesos{display:grid}
+.acceso{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;
+  padding:22px 0;border-top:1px solid color-mix(in srgb,var(--agua-600) 32%,transparent);
+  transition:padding-left 240ms var(--Out)}
+.accesos .acceso:last-child{border-bottom:1px solid color-mix(in srgb,var(--agua-600) 32%,transparent)}
+@media(hover:hover){.acceso:hover{padding-left:12px}}
+.acceso h4{font-size:clamp(17px,2vw,22px);font-weight:500;letter-spacing:-.01em}
+.acceso p{font-size:12.5px;font-weight:300;color:var(--hierro-800);margin-top:4px}
+.acceso .flecha{font-size:22px;font-weight:300;color:var(--boya-500);line-height:1}
+
+/* ── cierre ────────────────────────────────────────── */
+.paleta{display:grid;grid-template-columns:repeat(11,1fr);margin-top:18px}
+.paleta div{aspect-ratio:1/2.6;box-shadow:inset 0 0 0 1px rgba(22,46,72,.09)}
+footer{padding:clamp(48px,8vh,96px) 0 56px;border-top:var(--regla) solid var(--casco-900)}
+footer .fila{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-end}
+footer p{font-size:12.5px;font-weight:300;color:var(--hierro-800)}
+
+/* ── entradas ──────────────────────────────────────── */
+.js .ent{opacity:0;transform:translateY(16px)}
+.js .ent.vista{opacity:1;transform:none;transition:opacity .9s var(--Out),transform .9s var(--Out)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .ent{opacity:1;transform:none}
+  .baja i{animation:none}
+  .foto:hover img{transform:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+
+<div id="hilo"></div>
+<header>
+  <nav>
+    <a href="#tesis">Tesis</a>
+    <a href="#paseo">El paseo</a>
+    <a href="#cubierta">La Cubierta</a>
+    <a href="#obra">Obra</a>
+    <a href="#material">Material</a>
+  </nav>
+</header>
+
+<!-- ════════ PORTADA ════════ -->
+<section id="portada">
+  <img class="trazo" src="trazos/trazo-7.png" alt="" style="right:-8%;top:-6%;width:min(60vw,780px)" data-vel="0.22" aria-hidden="true">
+  <div class="env capa">
+    <img id="marca" src="img/marca.png" alt="Noray — amarrar la memoria">
+    <p class="bajada">paseo de la sirga · la boca</p>
+    <div class="pie-portada">
+      <span><b>Tesis de grado</b> · Licenciatura en Diseño · UTDT · 2026</span>
+      <span>Abril Salcedo · Bautista Zacchino</span>
+      <span>Borde del Riachuelo, entre el Museo Quinquela Martín y el Puente Transbordador</span>
+    </div>
+  </div>
+  <div class="baja" aria-hidden="true"><i></i><span>el mapa manda</span></div>
+</section>
+
+<!-- ════════ TESIS ════════ -->
+<section class="bloque celeste" id="tesis">
+  <img class="trazo" src="trazos/trazo-3.png" alt="" style="left:-6%;bottom:-20%;width:min(52vw,640px)" data-vel="0.14" aria-hidden="true">
+  <div class="env capa">
+    <p class="meta ent">La tesis</p>
+    <p class="enunciado ent" style="margin-top:18px">Hubo una cultura, se fragmentó, y hoy se continúa exhibiendo <b>sin sentirse propia</b>.</p>
+  </div>
+</section>
+
+<section class="bloque">
+  <img class="trazo" src="trazos/trazo-5.png" alt="" style="right:-14%;top:4%;width:min(56vw,700px)" data-vel="0.18" aria-hidden="true">
+  <div class="env capa par">
+    <div>
+      <p class="meta ent">De la brecha a la oportunidad</p>
+      <p class="titulo ent" style="margin-top:16px;max-width:18ch">El río mejora, pero el vínculo no vuelve solo.</p>
+      <p class="cuerpo ent" style="margin-top:18px">El saneamiento resuelve el agua. No devuelve la cultura.</p>
+    </div>
+    <div>
+      <p class="meta ent">Hipótesis</p>
+      <p class="cuerpo ent" style="margin-top:16px">Revalorizar el borde costero permite recuperar el vínculo entre las personas y el territorio: acercar al vecino al río para reconectarlo con la cultura, la historia y la identidad del lugar, y a largo plazo con el río como ecosistema.</p>
+      <p class="cuerpo ent" style="margin-top:16px;color:var(--boya-500)">La herencia trae responsabilidad. Lo heredado se cuida.</p>
+    </div>
+  </div>
+</section>
+
+<figure class="ent">
+  <div class="foto" style="aspect-ratio:auto;height:clamp(300px,64vh,660px)">
+    <img src="img/paseo-general.jpg" alt="El paseo en uso: vecinos en las gradas, en la senda y sobre el césped." loading="lazy">
+  </div>
+</figure>
+
+<!-- ════════ EL PASEO ════════ -->
+<section id="paseo">
+  <div id="escena">
+    <div id="visor">
+      <div id="lienzo">
+        <img src="img/mapa.png" alt="Dibujo de línea del borde de La Boca con el Paseo de la Sirga y el Puente Transbordador." loading="lazy">
+        <div id="pines"></div>
+      </div>
+    </div>
+    <div id="relatos"></div>
+    <div id="conteo" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ════════ LA CUBIERTA ════════ -->
+<section class="bloque" id="cubierta">
+  <img class="trazo" src="trazos/trazo-1.png" alt="" style="left:-12%;top:2%;width:min(48vw,560px)" data-vel="0.12" aria-hidden="true">
+  <div class="env capa">
+    <p class="cifra ent">00 · la pieza principal</p>
+    <p class="enunciado ent" style="margin-top:16px">La Cubierta</p>
+    <p class="cuerpo ent" style="margin-top:20px">Escenario-pórtico semicubierto y abierto al borde. Techar sin encerrar mantiene el río a la vista desde adentro.</p>
+
+    <div class="tira ent" style="margin-top:44px">
+      <figure><div class="foto"><img src="img/cubierta-interior.jpg" alt="Gradas elípticas y escenario de madera, con vecinos sentados." loading="lazy"></div>
+        <p class="epig"><em>↳</em><span>El piso del escenario es de madera hasta donde termina; recién ahí empieza el hormigón.</span></p></figure>
+      <figure><div class="foto"><img src="img/cubierta-escenico.jpg" alt="Una obra sobre el escenario de La Cubierta, con público en las gradas." loading="lazy"></div>
+        <p class="epig"><em>↳</em><span>Lo que se muestra sale de los talleres y de los vecinos.</span></p></figure>
+      <figure><div class="foto"><img src="img/cubierta-aerea.jpg" alt="Vista elevada de La Cubierta y el muro curvo de hormigón." loading="lazy"></div>
+        <p class="epig"><em>↳</em><span>Espacio interior abierto, sin pared divisoria.</span></p></figure>
+      <figure><div class="foto"><img src="img/cubierta-exterior.jpg" alt="La Cubierta desde el paseo, con las velas tensadas sobre el montículo." loading="lazy"></div>
+        <p class="epig"><em>↳</em><span>La tela tensada tapa el borde superior de la cáscara curva.</span></p></figure>
+    </div>
+
+    <div class="programa ent">
+      <div><b>Muestra</b><p>Los objetos de los talleres.</p></div>
+      <div><b>Escénico</b><p>Teatro de la ribera y shows en vivo.</p></div>
+      <div><b>Proyección</b><p>Cine y archivo del barrio.</p></div>
+      <div><b>Aplicado</b><p>Demostraciones de oficio.</p></div>
+    </div>
+
+    <div class="par ent" style="margin-top:44px">
+      <div></div>
+      <div class="ficha" style="margin-top:0">
+        <div><dt>Medidas</dt><dd>8 m de ancho · 1,8 m de altura libre en el punto bajo</dd></div>
+        <div><dt>Materialidad</dt><dd>Cubierta de tela tensada sobre cáscara curva de madera; piso de escenario en madera y gradas elípticas de hormigón</dd></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ OBRA ════════ -->
+<section class="bloque celeste" id="obra">
+  <img class="trazo" src="trazos/trazo-6.png" alt="" style="right:-10%;bottom:-14%;width:min(50vw,600px)" data-vel="0.20" aria-hidden="true">
+  <div class="env capa">
+    <p class="meta ent">El paseo construido</p>
+    <p class="titulo ent" style="margin-top:14px;max-width:20ch">Paseo La Sirga</p>
+
+    <div class="tira ent" style="margin-top:40px">
+      <figure><div class="foto"><img src="img/senal-fecha.jpg" alt="Bandera triangular sobre la luminaria, con la fecha y el nombre de la jornada." loading="lazy"></div>
+        <p class="epig"><em>↳</em><span>Formato triangular montado sobre la chapa de la luminaria: anuncia la jornada y su invitado.</span></p></figure>
+      <figure><div class="foto"><img src="img/senal-nudo.jpg" alt="Bandera de señalética con el nudo del sistema gráfico, sobre el paseo." loading="lazy"></div>
+        <p class="epig"><em>↳</em><span>El nudo funciona como marca: uno por pieza, grande, nunca encima del texto.</span></p></figure>
+    </div>
+
+    <div class="tira ent" style="margin-top:28px">
+      <figure><div class="foto"><img src="img/borde-gradas.jpg" alt="Gradas de madera recostadas contra el montículo, sobre el borde." loading="lazy"></div>
+        <p class="epig"><em>↳</em><span>Estar sentado frente al río vuelve a ser una posición posible.</span></p></figure>
+      <figure><div class="foto"><img src="img/paseo-deck.jpg" alt="Senda y despiece del solado hacia los talleres." loading="lazy"></div>
+        <p class="epig"><em>↳</em><span>El despiece del solado lleva el recorrido de una pieza a la otra.</span></p></figure>
+      <figure><div class="foto"><img src="img/taller-fachada.jpg" alt="Puertas corredizas vidriadas de un taller, con vecinos en el deck." loading="lazy"></div>
+        <p class="epig"><em>↳</em><span>Cerradas dejan ver los objetos por los vidrios; abiertas, los tapan.</span></p></figure>
+      <figure><div class="foto"><img src="img/taller-volumen.jpg" alt="Volumen del taller bajo las velas, con el despiece del revestimiento." loading="lazy"></div>
+        <p class="epig"><em>↳</em><span>Los tres talleres comparten medida y materialidad: cambia el oficio, no la pieza.</span></p></figure>
+      <figure><div class="foto"><img src="img/paseo-velas.jpg" alt="El sistema de velas sobre el recorrido del paseo." loading="lazy"></div>
+        <p class="epig"><em>↳</em><span>Las velas hilvanan las cuatro piezas en un mismo gesto.</span></p></figure>
+      <figure><div class="foto"><img src="img/borde-transbordador.jpg" alt="Deck sobre el borde con el Puente Transbordador al fondo." loading="lazy"></div>
+        <p class="epig"><em>↳</em><span>El Transbordador cierra el tramo por el este.</span></p></figure>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════ MATERIAL DIGITAL ════════ -->
+<section class="bloque" id="material">
+  <img class="trazo" src="trazos/trazo-8.png" alt="" style="right:-12%;top:-8%;width:min(46vw,560px)" data-vel="0.16" aria-hidden="true">
+  <div class="env capa">
+    <p class="meta ent">Material digital</p>
+    <p class="titulo ent" style="margin-top:14px;max-width:20ch">Todo el proyecto, abierto.</p>
+    <div class="accesos ent" style="margin-top:36px">
+      <a class="acceso" href="https://abrilsalcedo.github.io/noray/" target="_blank" rel="noopener">
+        <span><h4>La web del paseo</h4><p>Actividades, agenda y novedades. Es la puerta del vecino.</p></span>
+        <span class="flecha" aria-hidden="true">↗</span>
+      </a>
+      <a class="acceso" href="https://abrilsalcedo.github.io/norayapp/" target="_blank" rel="noopener">
+        <span><h4>La app</h4><p>Inscripción a los cupos de los talleres y programación mensual.</p></span>
+        <span class="flecha" aria-hidden="true">↗</span>
+      </a>
+      <a class="acceso" href="https://heyzine.com/flip-book/1f25645c4c.html" target="_blank" rel="noopener">
+        <span><h4>La bitácora</h4><p>El proceso del proyecto, de la deriva al amarre.</p></span>
+        <span class="flecha" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ CIERRE ════════ -->
+<section class="bloque">
+  <img class="trazo" src="trazos/trazo-2.png" alt="" style="left:-14%;top:-10%;width:min(44vw,520px)" data-vel="0.15" aria-hidden="true">
+  <div class="env capa par">
+    <div>
+      <p class="meta ent">Identidad</p>
+      <p class="titulo ent" style="margin-top:14px;max-width:18ch">No ilustra el río: lo registra.</p>
+      <p class="cuerpo ent" style="margin-top:18px">Once colores, una sola monoespaciada y un repertorio de nudos y texturas de orilla. La línea del sistema sólo va en horizontal.</p>
+      <div class="paleta ent" aria-label="Paleta de once colores">
+        <div style="background:#162e48"></div><div style="background:#2b3b48"></div><div style="background:#4e6e83"></div>
+        <div style="background:#789bb1"></div><div style="background:#b9c9d6"></div><div style="background:#cad8e3"></div>
+        <div style="background:#d9d9d9"></div><div style="background:#e5e8e1"></div><div style="background:#8e8e8e"></div>
+        <div style="background:#534f50"></div><div style="background:#f87a48"></div>
+      </div>
+    </div>
+    <div class="ent">
+      <div class="regla" style="margin-bottom:16px"></div>
+      <img src="trazos/trazo-4.png" alt="Nudo del sistema gráfico de Noray" style="width:min(46%,220px);opacity:.75">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="env fila">
+    <div>
+      <img src="img/marca.png" alt="Noray — amarrar la memoria" style="width:min(42vw,300px)">
+    </div>
+    <div style="text-align:right">
+      <p>Abril Salcedo · Bautista Zacchino</p>
+      <p>LAB VIII · Licenciatura en Diseño · UTDT · 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script src="paseo.js"></script>
+</body>
+</html>

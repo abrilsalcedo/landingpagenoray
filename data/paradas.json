@@ -1,0 +1,71 @@
+[
+  {
+    "num": "00",
+    "nombre": "La Cubierta",
+    "rotulo": "Espacio cultural · parada principal",
+    "frase": "Escenario-pórtico semicubierto y abierto al borde.",
+    "texto": "La programación rota entre la exhibición de los objetos de los talleres, obras de teatro de la ribera, shows en vivo, cine y proyecciones.",
+    "quien": "Nexo entre el Museo Quinquela Martín, el Teatro de la Ribera, Proa y la Usina del Arte.",
+    "medidas": "8 m de ancho · 1,8 m de altura libre en el punto bajo",
+    "material": "Cubierta de tela tensada sobre cáscara curva de madera; piso de escenario en madera y gradas elípticas de hormigón",
+    "foto": "img/cubierta-exterior.jpg",
+    "alt": "La Cubierta: velas tensadas sobre el montículo, abiertas al borde del Riachuelo.",
+    "pin": [
+      0.285,
+      0.536
+    ],
+    "zoom": 2.6,
+    "principal": true
+  },
+  {
+    "num": "01",
+    "nombre": "Escora",
+    "rotulo": "Taller de pintura",
+    "frase": "Extiende la tradición pictórica del barrio.",
+    "texto": "Taller donde se aprenden técnicas de pintura, en el barrio que hizo de la pintura su marca.",
+    "quien": "Lo dicta el Museo Quinquela Martín.",
+    "medidas": "6 m de ancho · 4 m de altura · tablones con zócalo de 0,20 y remate de 0,30",
+    "material": "Madera, acero, chapa, tela y vidrio",
+    "foto": "img/taller-azul.jpg",
+    "alt": "Taller Escora bajo las velas, con el despiece del revestimiento en azules.",
+    "pin": [
+      0.162,
+      0.529
+    ],
+    "zoom": 3.1
+  },
+  {
+    "num": "02",
+    "nombre": "Calado",
+    "rotulo": "Taller de carpintería",
+    "frase": "El oficio que construía y reparaba los botes.",
+    "texto": "Taller donde se aprende a cortar, ensamblar, tallar y arreglar madera de ribera.",
+    "quien": "Lo dicta la Casa Museo del Carpintero de Ribera.",
+    "medidas": "6 m de ancho · 4 m de altura · tablones con zócalo de 0,20 y remate de 0,30",
+    "material": "Madera, acero, chapa, tela y vidrio",
+    "foto": "img/taller-interior.jpg",
+    "alt": "Interior del taller Calado, con las puertas corredizas abiertas al deck.",
+    "pin": [
+      0.398,
+      0.662
+    ],
+    "zoom": 3.1
+  },
+  {
+    "num": "03",
+    "nombre": "Veda",
+    "rotulo": "Taller de biodiversidad",
+    "frase": "Reconocer, multiplicar y plantar lo de la ribera.",
+    "texto": "Taller sobre la biodiversidad del Riachuelo, su recuperación y cómo sostenerla en el tiempo.",
+    "quien": "Lo dicta ACUMAR.",
+    "medidas": "6 m de ancho · 4 m de altura · tablones con zócalo de 0,20 y remate de 0,30",
+    "material": "Madera, acero, chapa, tela y vidrio",
+    "foto": "img/taller-velas.jpg",
+    "alt": "Taller Veda sobre el borde, con el verde de ribera en primer plano.",
+    "pin": [
+      0.655,
+      0.668
+    ],
+    "zoom": 3.1
+  }
+]
